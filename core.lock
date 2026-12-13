@@ -3,13 +3,13 @@
   "type": "infra",
   "source": "git@github.com:k3-ccsdd-ecosystem/core.git",
   "ref": "main",
-  "commit": "2c44f1a5bfb6ee7cde7ca3ec31fc7b29d37009f6",
-  "syncedAt": "2026-12-13T19:40:54.317Z",
+  "commit": "aa5c45bb3f28833761d1f17c1c7430e3c50ad1c4",
+  "syncedAt": "2026-12-13T20:03:17.785Z",
   "files": [
     {
       "path": ".ccsdd/docs/how-to/common.md",
       "source": "docs/how-to/common.md",
-      "sha256": "921f81575f89a74c122e8482bf653dd6807cdf4a4bd1897027087e3b9b08c6b4"
+      "sha256": "a2cc51c25b7ddca205c0fe609ff87f5425cb1143a7bcced221171c76ebd02728"
     },
     {
       "path": ".ccsdd/docs/how-to/stages/stage-01.md",
