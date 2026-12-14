@@ -4,7 +4,7 @@
   "source": "git@github.com:k3-ccsdd-ecosystem/core.git",
   "ref": "main",
   "commit": "7669935b450fda79676177971cc061a18a0280a7",
-  "syncedAt": "2026-12-14T08:33:26.145Z",
+  "syncedAt": "2026-12-14T16:29:55.125Z",
   "files": [
     {
       "path": ".ccsdd/docs/how-to/common.md",
