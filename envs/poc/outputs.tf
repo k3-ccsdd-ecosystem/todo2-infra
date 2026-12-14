@@ -16,19 +16,18 @@ output "fe_url" {
   value       = module.frontend.url
 }
 
-# be_* は modules/backend/（RES-3〜RES-8。別の stage-8 の Issue）で module.backend の値に差し替える。
-# このモジュールは番号の最も小さい RES を持つため、環境の骨組みと出力の名前だけを置き、値は空にする。
 output "be_url" {
-  description = "BE の URL（read-outputs と smoke が読む）"
-  value       = ""
+  description = "BE の URL（read-outputs と smoke が読む。VITE_API_BASE_URL にも使う）"
+  value       = module.backend.url
 }
 
 output "be_instance_id" {
   description = "BE の EC2 のインスタンスの ID（deploy-be が読む）"
-  value       = ""
+  value       = module.backend.instance_id
 }
 
 output "be_artifact_bucket_name" {
-  description = "BE の配布物を置く S3 バケット名（deploy-be が読む）"
-  value       = ""
+  description = "BE の配布物を置く S3 バケット名（deploy-be が読む。アカウント ID を含むため伏せる）"
+  value       = module.backend.artifact_bucket_name
+  sensitive   = true
 }
