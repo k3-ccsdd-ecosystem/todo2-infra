@@ -1,8 +1,9 @@
 # デプロイの workflow が読む出力（構成規約「デプロイの workflow が読む出力」）
 
 output "fe_bucket_name" {
-  description = "FE の配信元の S3 バケット名（deploy-fe が読む）"
+  description = "FE の配信元の S3 バケット名（deploy-fe が読む。アカウント ID を含むため伏せる）"
   value       = module.frontend.bucket_name
+  sensitive   = true
 }
 
 output "fe_distribution_id" {
