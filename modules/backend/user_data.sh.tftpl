@@ -1,0 +1,57 @@
+#!/bin/bash
+set -euxo pipefail
+
+# AWS CLI と SSM Agent（AmazonSSMManagedInstanceCore で管理する。NFR-15）
+dnf install -y awscli-2 || dnf install -y awscli || true
+systemctl enable --now amazon-ssm-agent || true
+
+# Node.js 24（BE を動かす実行環境。RES-3）
+curl -fsSL https://rpm.nodesource.com/setup_24.x | bash -
+dnf install -y nodejs
+
+# データ用の EBS ボリューム（RES-4）を探してマウントする。再起動・入れ替えでもデータを保持する（NFR-8）
+DATA_DEVICE=""
+for i in $(seq 1 30); do
+  for d in /dev/nvme1n1 /dev/xvdf /dev/sdf; do
+    if [ -b "$d" ]; then DATA_DEVICE="$d"; break; fi
+  done
+  if [ -n "$DATA_DEVICE" ]; then break; fi
+  sleep 5
+done
+if [ -z "$DATA_DEVICE" ]; then echo "data volume not found" >&2; exit 1; fi
+
+if ! blkid "$DATA_DEVICE" >/dev/null 2>&1; then
+  mkfs -t xfs "$DATA_DEVICE"
+fi
+mkdir -p /mnt/data
+if ! grep -q "/mnt/data" /etc/fstab; then
+  echo "$DATA_DEVICE /mnt/data xfs defaults,nofail 0 2" >> /etc/fstab
+fi
+mount -a
+
+# 配布物を置くディレクトリ（デプロイが /opt/app/releases/<コミット>/ に展開し current を向け替える）
+mkdir -p /opt/app/releases
+
+# systemd のユニット app（作業ディレクトリ /opt/app/current、起動 node dist/server.js）
+cat > /etc/systemd/system/app.service <<'UNIT'
+[Unit]
+Description=todo2 backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/app/current
+Environment=PORT=${port}
+Environment=CORS_ORIGIN=${cors_origin}
+Environment=DATABASE_PATH=${database_path}
+ExecStart=/usr/bin/node dist/server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+# 配布物が置かれた後に起動・再起動する（デプロイが restart する）。再起動時の自動起動を有効にする
+systemctl enable app.service
