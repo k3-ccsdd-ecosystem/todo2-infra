@@ -120,14 +120,14 @@ resource "aws_iam_instance_profile" "be" {
 
 resource "aws_security_group" "be" {
   name        = "${var.name_prefix}-be"
-  description = "todo2 BE の受け口。CloudFront の origin からのみ受ける"
+  description = "todo2 BE ingress. Accept only from CloudFront origin"
   vpc_id      = data.aws_vpc.default.id
 }
 
 # CloudFront の origin の IP の範囲からだけ、BE のポートを受ける（SSH は開けない。NFR-15）
 resource "aws_vpc_security_group_ingress_rule" "from_cloudfront" {
   security_group_id = aws_security_group.be.id
-  description       = "CloudFront の origin から BE のポートへ"
+  description       = "From CloudFront origin to BE port"
   from_port         = var.port
   to_port           = var.port
   ip_protocol       = "tcp"
@@ -137,7 +137,7 @@ resource "aws_vpc_security_group_ingress_rule" "from_cloudfront" {
 # 送信は許可する（SSM・配布物の取得・Node.js の導入のため）
 resource "aws_vpc_security_group_egress_rule" "all" {
   security_group_id = aws_security_group.be.id
-  description       = "すべての送信を許可する"
+  description       = "Allow all egress"
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
 }
