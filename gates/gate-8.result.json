@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 8,
+  "gate": "GATE-8",
+  "title": "構築完了",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-14T16:42:06.910Z",
+  "commit": "4449e35f71a6f93169606743ff006d4165499db3",
+  "dirty": false,
+  "rules": "stage-8.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 13,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "inputs:7-2",
+      "title": "7-2 入力記録",
+      "subitem": "7-2",
+      "target": "docs/07-nfr/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:architecture",
+      "title": "8-1 構成図とリソース一覧",
+      "subitem": "8-1",
+      "target": "docs/08-infra/architecture.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:environments",
+      "title": "8-2 環境とデプロイ方式",
+      "subitem": "8-2",
+      "target": "docs/08-infra/environments.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:requests",
+      "title": "8-3 依頼の一覧",
+      "subitem": "8-3",
+      "target": "docs/08-infra/requests.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:pipeline",
+      "title": "8-5 連携の確認記録",
+      "subitem": "8-5",
+      "target": "docs/08-infra/pipeline.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:deploy",
+      "title": "8-7 デプロイ手順",
+      "subitem": "8-7",
+      "target": "docs/08-infra/deploy.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:operation",
+      "title": "8-8 稼働記録",
+      "subitem": "8-8",
+      "target": "docs/08-infra/operation.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:res-diagram",
+      "title": "全リソースが構成図にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:diagram-res",
+      "title": "構成図のリソースが一覧にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:nfr-architecture",
+      "title": "全非機能要件に対応",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "RES": [
+      "RES-1",
+      "RES-2",
+      "RES-3",
+      "RES-4",
+      "RES-5",
+      "RES-6",
+      "RES-7",
+      "RES-8"
+    ],
+    "NFR": [
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5",
+      "NFR-6",
+      "NFR-7",
+      "NFR-8",
+      "NFR-9",
+      "NFR-10",
+      "NFR-11",
+      "NFR-12",
+      "NFR-13",
+      "NFR-14",
+      "NFR-15",
+      "NFR-16",
+      "NFR-17",
+      "NFR-18",
+      "NFR-19",
+      "NFR-20",
+      "NFR-21",
+      "NFR-22",
+      "NFR-23",
+      "NFR-24",
+      "NFR-25",
+      "NFR-26"
+    ]
+  }
+}
