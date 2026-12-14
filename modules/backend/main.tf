@@ -160,12 +160,13 @@ resource "aws_instance" "be" {
     database_path = var.database_path
   })
 
-  # 保存の暗号化（NFR-13）。IMDSv2 を必須にする
+  # 保存の暗号化（NFR-13）
   root_block_device {
     encrypted   = true
     volume_type = "gp3"
   }
 
+  # IMDSv2 を必須にする
   metadata_options {
     http_endpoint = "enabled"
     http_tokens   = "required"
