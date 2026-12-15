@@ -5,9 +5,10 @@ set -euxo pipefail
 dnf install -y awscli-2 || dnf install -y awscli || true
 systemctl enable --now amazon-ssm-agent || true
 
-# Node.js 24（BE を動かす実行環境。RES-3）
+# Node.js 24（BE を動かす実行環境。RES-3）。24.20.0 以上にする
+# （24.15.0〜24.19.0 と 26.0.0〜26.7.0 は APM エージェントの読み込みで異常終了する。構成規約）
 curl -fsSL https://rpm.nodesource.com/setup_24.x | bash -
-dnf install -y nodejs
+dnf install -y "nodejs >= 24.20.0"
 
 # データ用の EBS ボリューム（RES-4）を探してマウントする。再起動・入れ替えでもデータを保持する（NFR-8）
 DATA_DEVICE=""
@@ -68,7 +69,7 @@ Environment=NEW_RELIC_APPLICATION_LOGGING_FORWARDING_ENABLED=true
 # 起動の前にライセンスキーを /run のファイルに書き、EnvironmentFile で NEW_RELIC_LICENSE_KEY を渡す
 ExecStartPre=/usr/local/bin/app-newrelic-env.sh
 EnvironmentFile=-/run/app-newrelic.env
-ExecStart=/usr/bin/node --import newrelic/esm-loader.mjs dist/server.js
+ExecStart=/usr/bin/node --import newrelic/esm-loader.mjs -r newrelic dist/server.js
 Restart=always
 
 [Install]

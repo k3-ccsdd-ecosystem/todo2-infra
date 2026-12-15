@@ -185,6 +185,10 @@ resource "aws_instance" "be" {
     newrelic_license_parameter_name = local.newrelic_license_parameter_name
   })
 
+  # ユーザーデータ（systemd のユニットを作る）が変わったらホストを入れ替える。
+  # 既定では user_data の変更は初回の起動でだけ実行され、計装のユニットの変更が届かないため（構成規約）
+  user_data_replace_on_change = true
+
   # 保存の暗号化（NFR-13）
   root_block_device {
     encrypted   = true
@@ -221,6 +225,10 @@ resource "aws_volume_attachment" "data" {
   device_name = "/dev/sdf"
   volume_id   = aws_ebs_volume.data.id
   instance_id = aws_instance.be.id
+
+  # ホストの入れ替えでボリュームを古いホストから切り離すとき、先にインスタンスを停止する。
+  # マウントしたままの切り離しは止まることがあるため（構成規約）
+  stop_instance_before_detaching = true
 }
 
 # ---------------------------------------------------------------------------
