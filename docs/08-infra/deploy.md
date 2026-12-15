@@ -9,8 +9,8 @@
 
 | 対象 | 元のコミット | workflow | 読む出力 | 確かめ方 |
 |---|---|---|---|---|
-| fe | c09fcc75b1f565297aa33cad75fa0fd7e30454ae | `.github/workflows/deploy.yml` の job `build-fe`（6-3 のコミットをビルド）と `deploy-fe`（S3 と CloudFront に配る） | `fe_bucket_name`・`fe_distribution_id`（`deploy-fe`）、`be_url`（`read-outputs` が `build-fe` の `VITE_API_BASE_URL` へ渡す） | job `smoke` が `fe_url` の `/` を取得し、200 と FE の HTML を確かめる |
-| be | 5e6ef1f08f25cd5c966f6d71c70baf2d415d2fb0 | `.github/workflows/deploy.yml` の job `build-be`（5-7 のコミットをビルド）と `deploy-be`（S3 経由で SSM で EC2 に配る） | `be_instance_id`・`be_artifact_bucket_name`（`deploy-be`） | job `smoke` が `be_url` の `/health`（200、本文 `{"status":"ok"}`）と `/todos`（API-1、200、Todo の配列）を確かめる |
+| fe | 41e19552aecbec1441395577fc8a28784bcfb31b | `.github/workflows/deploy.yml` の job `build-fe`（6-3 のコミットをビルド）と `deploy-fe`（S3 と CloudFront に配る） | `fe_bucket_name`・`fe_distribution_id`（`deploy-fe`）、`be_url`（`read-outputs` が `build-fe` の `VITE_API_BASE_URL` へ渡す） | job `smoke` が `fe_url` の `/` を取得し、200 と FE の HTML を確かめる |
+| be | ee0848b87e2ad031c1d866e4ad829e095fb50a6c | `.github/workflows/deploy.yml` の job `build-be`（5-7 のコミットをビルド）と `deploy-be`（S3 経由で SSM で EC2 に配る） | `be_instance_id`・`be_artifact_bucket_name`（`deploy-be`） | job `smoke` が `be_url` の `/health`（200、本文 `{"status":"ok"}`）と `/todos`（API-1、200、Todo の配列）を確かめる |
 
 ## ロールバック
 

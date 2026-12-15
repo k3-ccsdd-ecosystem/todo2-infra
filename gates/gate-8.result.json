@@ -8,8 +8,8 @@
   "gate": "GATE-8",
   "title": "構築完了",
   "mode": "artifacts",
-  "checkedAt": "2026-12-14T16:42:06.910Z",
-  "commit": "4449e35f71a6f93169606743ff006d4165499db3",
+  "checkedAt": "2026-12-15T14:04:03.515Z",
+  "commit": "7aab6f8307f24f567b99ef428a00f2e2c6be7049",
   "dirty": false,
   "rules": "stage-8.json",
   "passed": true,
@@ -153,7 +153,13 @@
       "NFR-23",
       "NFR-24",
       "NFR-25",
-      "NFR-26"
+      "NFR-26",
+      "NFR-27",
+      "NFR-28",
+      "NFR-29",
+      "NFR-30",
+      "NFR-31",
+      "NFR-32"
     ]
   }
 }

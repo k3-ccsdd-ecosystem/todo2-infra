@@ -9,14 +9,17 @@
 
 | 実行の URL | コミット | 日時 | 結果 |
 |---|---|---|---|
+| https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49234062525 | dc8e8f2b147bf43139994e3d6335337718364470 | 2026-12-14T07:18:16Z | 合格 |
+| https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49245877298 | 8e44c7c583f6d5a92d7cdc6c7ed867ab98c3f59e | 2026-12-14T08:37:22Z | 合格 |
 | https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49327636741 | be05223546d952363bc3060e24a77ba5699ca774 | 2026-12-14T15:53:51Z | 合格 |
+| https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49480591875 | 4f4fd48307744a8688f8affbdec7acfabc39f512 | 2026-12-15T06:35:47Z | 合格 |
 
 ## デプロイ
 
 | 対象 | 実行の URL | コミット | 日時 | 結果 |
 |---|---|---|---|---|
-| fe | https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49336349812 | c09fcc75b1f565297aa33cad75fa0fd7e30454ae | 2026-12-14T16:33:49Z | 合格 |
-| be | https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49336349812 | 5e6ef1f08f25cd5c966f6d71c70baf2d415d2fb0 | 2026-12-14T16:33:49Z | 合格 |
+| fe | https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49551993695 | 41e19552aecbec1441395577fc8a28784bcfb31b | 2026-12-15T13:32:38Z | 合格 |
+| be | https://github.com/k3-ccsdd-ecosystem/todo2-infra/actions/runs/49551993695 | ee0848b87e2ad031c1d866e4ad829e095fb50a6c | 2026-12-15T13:32:38Z | 合格 |
 
 ## 疎通
 

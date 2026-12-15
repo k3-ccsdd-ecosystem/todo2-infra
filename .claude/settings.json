@@ -54,6 +54,7 @@
       "Bash(gh variable list *)",
       "Bash(gh api repos/*/environments*)",
       "Bash(gh api repos/*/actions/permissions/fork-pr-contributor-approval)",
+      "Bash(gh api repos/*/actions/runs/*/approvals)",
       "Bash(gh issue reopen *)",
       "Bash(gh label list *)",
       "Bash(gh label create *)",
@@ -61,7 +62,8 @@
       "Bash(terraform -chdir=* fmt *)",
       "Bash(terraform -chdir=* validate*)",
       "Bash(terraform -chdir=* plan *)",
-      "Bash(terraform -chdir=* providers lock *)"
+      "Bash(terraform -chdir=* providers lock *)",
+      "Bash(node .ccsdd/scripts/aws-price.mjs *)"
     ],
     "deny": [
       "Bash(gh pr merge *)",
@@ -162,6 +164,8 @@
       "Bash(gh api --input*)",
       "Bash(gh api * --input*)",
       "Bash(aws *)",
+      "Bash(k6)",
+      "Bash(k6 *)",
       "Bash(gh repo delete *)",
       "Bash(gh release delete *)",
       "Bash(gh secret delete *)",

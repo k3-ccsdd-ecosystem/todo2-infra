@@ -31,6 +31,11 @@ locals {
   # バケット名を全体で一意にするため、接頭辞にアカウント ID とリージョンを付ける（frontend と同じ付け方）
   artifact_bucket_name = "${var.name_prefix}-be-artifacts-${data.aws_caller_identity.current.account_id}-${var.region}"
   subnet_id            = data.aws_subnets.default.ids[0]
+
+  # APM エージェントのライセンスキーを置く SSM Parameter Store の SecureString のパラメータ名。
+  # 所有者が値を置き、Terraform はパラメータを作らず値を読むデータソースも使わない（state に値を入れない）。
+  # BE のホストが起動の前にインスタンスのロールで読む（構成規約「BE のホストのライセンスキー（段階 9）」）
+  newrelic_license_parameter_name = "/newrelic/license-key"
 }
 
 # ---------------------------------------------------------------------------
@@ -109,6 +114,23 @@ resource "aws_iam_role_policy" "artifact_read" {
   policy = data.aws_iam_policy_document.artifact_read.json
 }
 
+# APM エージェントのライセンスキーの SSM パラメータだけを読む権限（SLI-1 の計装。段階 9）。
+# ARN をそのパラメータ 1 つに絞る（構成規約「そのパラメータの ARN だけに絞った ssm:GetParameter」）
+data "aws_iam_policy_document" "newrelic_license_read" {
+  statement {
+    sid       = "ReadNewRelicLicense"
+    effect    = "Allow"
+    actions   = ["ssm:GetParameter"]
+    resources = ["arn:aws:ssm:${var.region}:${data.aws_caller_identity.current.account_id}:parameter${local.newrelic_license_parameter_name}"]
+  }
+}
+
+resource "aws_iam_role_policy" "newrelic_license_read" {
+  name   = "${var.name_prefix}-be-newrelic-license-read"
+  role   = aws_iam_role.be.id
+  policy = data.aws_iam_policy_document.newrelic_license_read.json
+}
+
 resource "aws_iam_instance_profile" "be" {
   name = "${var.name_prefix}-be"
   role = aws_iam_role.be.name
@@ -155,10 +177,17 @@ resource "aws_instance" "be" {
   iam_instance_profile        = aws_iam_instance_profile.be.name
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
-    port          = var.port
-    cors_origin   = var.cors_origin
-    database_path = var.database_path
+    port                            = var.port
+    cors_origin                     = var.cors_origin
+    database_path                   = var.database_path
+    apm_app_name                    = var.apm_app_name
+    region                          = var.region
+    newrelic_license_parameter_name = local.newrelic_license_parameter_name
   })
+
+  # ユーザーデータ（systemd のユニットを作る）が変わったらホストを入れ替える。
+  # 既定では user_data の変更は初回の起動でだけ実行され、計装のユニットの変更が届かないため（構成規約）
+  user_data_replace_on_change = true
 
   # 保存の暗号化（NFR-13）
   root_block_device {
@@ -196,6 +225,10 @@ resource "aws_volume_attachment" "data" {
   device_name = "/dev/sdf"
   volume_id   = aws_ebs_volume.data.id
   instance_id = aws_instance.be.id
+
+  # ホストの入れ替えでボリュームを古いホストから切り離すとき、先にインスタンスを停止する。
+  # マウントしたままの切り離しは止まることがあるため（構成規約）
+  stop_instance_before_detaching = true
 }
 
 # ---------------------------------------------------------------------------
