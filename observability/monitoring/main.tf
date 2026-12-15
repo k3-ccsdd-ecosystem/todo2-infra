@@ -9,12 +9,14 @@ locals {
 # ---------------------------------------------------------------------------
 # SLI-2 の計測元: BE の外形監視（Synthetics の ping）
 # 到達性（停止の検知）を Tokyo の公開ロケーションから 1 分ごとに ping で見る
+# 宛先は 8-2 の「疎通の確認」のヘルスチェック（be_url + /health。200 を返す）。
+# BE は / に 404 を返すため、ping の結果が SUCCESS になるパスを宛先にする
 # ---------------------------------------------------------------------------
 
 resource "newrelic_synthetics_monitor" "be_reachability" {
   name             = var.synthetics_monitor_name
   type             = "SIMPLE"
-  uri              = var.be_url
+  uri              = "${var.be_url}/health"
   period           = "EVERY_MINUTE"
   status           = "ENABLED"
   locations_public = ["AP_NORTHEAST_1"]
