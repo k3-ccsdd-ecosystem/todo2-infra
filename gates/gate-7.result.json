@@ -8,8 +8,8 @@
   "gate": "GATE-7",
   "title": "非機能要件承認",
   "mode": "artifacts",
-  "checkedAt": "2026-12-15T08:12:21.039Z",
-  "commit": "70a47be168be9f20a96bae07affc4ea45a16b042",
+  "checkedAt": "2026-12-15T09:32:03.326Z",
+  "commit": "85f83bcca7664d4d5d855fae50b477e6354818af",
   "dirty": false,
   "rules": "stage-7.json",
   "passed": true,
@@ -96,7 +96,8 @@
       "NFR-28",
       "NFR-29",
       "NFR-30",
-      "NFR-31"
+      "NFR-31",
+      "NFR-32"
     ]
   }
 }
