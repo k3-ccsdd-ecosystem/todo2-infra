@@ -149,3 +149,55 @@ resource "newrelic_workflow" "monitoring" {
     channel_id = newrelic_notification_channel.email.id
   }
 }
+
+# ---------------------------------------------------------------------------
+# ダッシュボード（D31。SLI-1〜SLI-3 の実測を 1 画面で見る。段階 10 がここで実測する）
+# アカウント ID はウィジェットに書かず、provider のアカウント（環境変数で渡す）を使う
+# ---------------------------------------------------------------------------
+
+resource "newrelic_one_dashboard" "monitoring" {
+  name = "monitoring"
+
+  page {
+    name = "SLI"
+
+    # SLI-1 タスク一覧取得の応答時間（APM のトランザクションの応答時間）
+    widget_line {
+      title  = "SLI-1 task list response time (max duration)"
+      row    = 1
+      column = 1
+      width  = 4
+      height = 3
+
+      nrql_query {
+        query = "SELECT max(duration) FROM Transaction WHERE appName = '${var.apm_app_name}' AND request.method = 'GET' AND request.uri = '/todos' TIMESERIES"
+      }
+    }
+
+    # SLI-2 BE の外形監視の到達性（SUCCESS 以外の回数）
+    widget_line {
+      title  = "SLI-2 backend synthetics failures"
+      row    = 1
+      column = 5
+      width  = 4
+      height = 3
+
+      nrql_query {
+        query = "SELECT count(*) FROM SyntheticCheck WHERE monitorName = '${var.synthetics_monitor_name}' AND result != 'SUCCESS' TIMESERIES"
+      }
+    }
+
+    # SLI-3 New Relic の当月のデータ取り込み量
+    widget_billboard {
+      title  = "SLI-3 New Relic data ingest this month (GB)"
+      row    = 1
+      column = 9
+      width  = 4
+      height = 3
+
+      nrql_query {
+        query = "SELECT sum(GigabytesIngested) FROM NrConsumption SINCE this month"
+      }
+    }
+  }
+}

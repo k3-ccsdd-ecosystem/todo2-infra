@@ -32,7 +32,23 @@ mount -a
 # 配布物を置くディレクトリ（デプロイが /opt/app/releases/<コミット>/ に展開し current を向け替える）
 mkdir -p /opt/app/releases
 
-# systemd のユニット app（作業ディレクトリ /opt/app/current、起動 node dist/server.js）
+# APM エージェント（SLI-1 の計測元）のライセンスキーを、ユニットの起動の前に root で読み、
+# root だけが読める /run の下のファイル（mode 0600）に NEW_RELIC_LICENSE_KEY=<値> を書く。
+# ライセンスキーは SSM Parameter Store の SecureString（所有者が置く）で、Terraform は値を読まない。
+# /run は再起動で消えるため、起動のたびに読み直す（ExecStartPre で呼ぶ）
+cat > /usr/local/bin/app-newrelic-env.sh <<'NRSCRIPT'
+#!/bin/bash
+set -uo pipefail
+# 値が読めない環境（キー未配置・一時障害）でも app を止めないため、空のファイルを必ず作る
+install -m 0600 /dev/null /run/app-newrelic.env
+VALUE="$(aws ssm get-parameter --name '${newrelic_license_parameter_name}' --with-decryption --query 'Parameter.Value' --output text --region ${region} 2>/dev/null || true)"
+if [ -n "$VALUE" ]; then
+  printf 'NEW_RELIC_LICENSE_KEY=%s\n' "$VALUE" > /run/app-newrelic.env
+fi
+NRSCRIPT
+chmod 0755 /usr/local/bin/app-newrelic-env.sh
+
+# systemd のユニット app（作業ディレクトリ /opt/app/current、APM エージェントを読み込んで node dist/server.js）
 cat > /etc/systemd/system/app.service <<'UNIT'
 [Unit]
 Description=todo2 backend
@@ -45,7 +61,14 @@ WorkingDirectory=/opt/app/current
 Environment=PORT=${port}
 Environment=CORS_ORIGIN=${cors_origin}
 Environment=DATABASE_PATH=${database_path}
-ExecStart=/usr/bin/node dist/server.js
+# APM エージェント（SLI-1）の計装。アプリ名と、ログを New Relic へ転送する設定
+Environment=NEW_RELIC_APP_NAME=${apm_app_name}
+Environment=NEW_RELIC_APPLICATION_LOGGING_ENABLED=true
+Environment=NEW_RELIC_APPLICATION_LOGGING_FORWARDING_ENABLED=true
+# 起動の前にライセンスキーを /run のファイルに書き、EnvironmentFile で NEW_RELIC_LICENSE_KEY を渡す
+ExecStartPre=/usr/local/bin/app-newrelic-env.sh
+EnvironmentFile=-/run/app-newrelic.env
+ExecStart=/usr/bin/node --import newrelic/esm-loader.mjs dist/server.js
 Restart=always
 
 [Install]
