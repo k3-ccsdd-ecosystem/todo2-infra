@@ -36,3 +36,8 @@ variable "database_path" {
   type        = string
   default     = "/mnt/data/todo.db"
 }
+
+variable "apm_app_name" {
+  description = "BE の APM アプリ名（環境変数 NEW_RELIC_APP_NAME）。SLI-1 の計測元の APM エージェントが報告するアプリ名で、ALT-1 の NRQL の appName と同じ値にする"
+  type        = string
+}

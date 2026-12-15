@@ -24,6 +24,8 @@ module "backend" {
   region      = local.region
   # BE が許可する FE の配信元（CORS_ORIGIN）に FE の CloudFront の URL を渡す
   cors_origin = module.frontend.url
+  # APM エージェント（SLI-1 の計測元）のアプリ名。監視のモジュールの ALT-1 の appName と同じ値にする
+  apm_app_name = local.apm_app_name
 }
 
 # 監視のモジュール（別の root にせず同じ state に入れる。構成規約）
