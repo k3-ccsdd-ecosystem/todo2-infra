@@ -45,6 +45,11 @@ resource "newrelic_nrql_alert_condition" "alt1" {
   enabled                      = true
   violation_time_limit_seconds = 3600
 
+  # 集計の窓を評価の窓（5 分 = 300 秒）にし、event timer で 1 つの窓で判定する（構成規約 L387）
+  aggregation_window = 300
+  aggregation_method = "event_timer"
+  aggregation_timer  = 300
+
   nrql {
     query = "SELECT max(duration) FROM Transaction WHERE appName = '${var.apm_app_name}' AND request.method = 'GET' AND request.uri = '/todos'"
   }
@@ -68,21 +73,29 @@ resource "newrelic_nrql_alert_condition" "alt2" {
   enabled                      = true
   violation_time_limit_seconds = 3600
 
+  # 集計の窓を評価の窓（5 分 = 300 秒）にし、event timer で 1 つの窓で判定する（構成規約 L387）
+  aggregation_window = 300
+  aggregation_method = "event_timer"
+  aggregation_timer  = 300
+
+  # 数える条件を filter(count(*), WHERE …) に入れ、対象を選ぶ条件だけを WHERE に置く。
+  # 一致が無い窓は 0 を返し、失敗が止むと条件が回復する（構成規約 L388）
   nrql {
-    query = "SELECT count(*) FROM SyntheticCheck WHERE monitorName = '${var.synthetics_monitor_name}' AND result != 'SUCCESS'"
+    query = "SELECT filter(count(*), WHERE result != 'SUCCESS') FROM SyntheticCheck WHERE monitorName = '${var.synthetics_monitor_name}'"
   }
 
   critical {
     operator              = "above_or_equals"
     threshold             = local.alt2_threshold
     threshold_duration    = 300
-    threshold_occurrences = "at_least_once"
+    threshold_occurrences = "all"
   }
 }
 
 # ---------------------------------------------------------------------------
 # ALT-3 New Relic のデータ取り込み量の無料枠の超過（SLI-3 を見る。100 GB を超える、評価の窓 1 時間）
-# NRQL のアラート条件は評価の窓で期間を決めるため、SLI 定義の SINCE this month は付けない
+# SLI-3 の NRQL は SINCE this month で当月の累計を意味づけるため、窓の中の合計に
+# 置き換えず、当月の累計を返すイベント NrMTDConsumption の latest を使う（構成規約 L389）
 # ---------------------------------------------------------------------------
 
 resource "newrelic_nrql_alert_condition" "alt3" {
@@ -92,8 +105,14 @@ resource "newrelic_nrql_alert_condition" "alt3" {
   enabled                      = true
   violation_time_limit_seconds = 86400
 
+  # 集計の窓を評価の窓（1 時間 = 3600 秒）にし、event timer で 1 つの窓で判定する。
+  # 集計のタイマーは 1200 を超えるため 1200 にする（構成規約 L387）
+  aggregation_window = 3600
+  aggregation_method = "event_timer"
+  aggregation_timer  = 1200
+
   nrql {
-    query = "SELECT sum(GigabytesIngested) FROM NrConsumption"
+    query = "SELECT latest(GigabytesIngested) FROM NrMTDConsumption WHERE productLine = 'DataPlatform'"
   }
 
   critical {
