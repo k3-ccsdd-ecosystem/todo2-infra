@@ -32,6 +32,10 @@ resource "newrelic_synthetics_monitor" "be_reachability" {
 
 resource "newrelic_alert_policy" "monitoring" {
   name = "monitoring"
+
+  # 1 条件に 1 イシュー。既定の PER_POLICY では、1 つのイシューが開いている間に別の
+  # 条件が発報すると同じイシューに足され、開いたときの通知が届かない（構成規約 L391）
+  incident_preference = "PER_CONDITION"
 }
 
 # ---------------------------------------------------------------------------
