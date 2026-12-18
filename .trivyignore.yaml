@@ -9,6 +9,11 @@ misconfigurations:
       - modules/backend/main.tf
     statement: "THR-2: 受容。接続元を CloudFront の prefix list に限定し ALT-1・ALT-2 で検知するため WAF を追加しない。決めた人 kokko333（事前承認の範囲で代行）"
     expired_at: 2027-03-18
+  - id: AWS-0104
+    paths:
+      - modules/backend/main.tf
+    statement: "THR-3: 受容。送信を TCP 443 に絞る案は宛先を限定せず AWS-0104 が残り、対策の完了の条件を満たせない。宛先を限定する案は対策一覧に無く、個人用で保存するデータは所有者の ToDo だけ。決めた人 kokko333（事前承認の範囲で代行）"
+    expired_at: 2027-03-18
   - id: AWS-0132
     paths:
       - modules/frontend/main.tf
