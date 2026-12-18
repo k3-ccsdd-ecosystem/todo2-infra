@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 12,
+  "gate": "GATE-12",
+  "title": "リリース判定",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-18T08:53:53.547Z",
+  "commit": "6499c20f7881a6f9d445dc0bd3b0d8f57539bdde",
+  "dirty": false,
+  "rules": "stage-12.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 14,
+    "failed": 0,
+    "skipped": 2,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "previous",
+      "title": "前の段階",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:7-2",
+      "title": "7-2 入力記録",
+      "subitem": "7-2",
+      "target": "docs/07-nfr/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:10-1",
+      "title": "10-1 入力記録",
+      "subitem": "10-1",
+      "target": "docs/10-system-test/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:plan",
+      "title": "12-1 リリース計画",
+      "subitem": "12-1",
+      "target": "docs/12-release/plan.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "workflow:deploy-workflow",
+      "title": "12-1 手順とデプロイの workflow の整合",
+      "subitem": "12-1",
+      "target": "docs/12-release/plan.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:release-record",
+      "title": "12-3 リリース記録",
+      "subitem": "12-3",
+      "target": "docs/12-release/release-record.md",
+      "status": "skip",
+      "findings": [],
+      "reason": "判定の後に作る成果物で、ファイルが無い"
+    },
+    {
+      "id": "release:release-commit",
+      "title": "12-3 実施のコミットの判定と計画",
+      "subitem": "12-3",
+      "target": "docs/12-release/release-record.md",
+      "status": "skip",
+      "findings": [],
+      "reason": "判定の後に作る成果物で、ファイルが無い"
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:mvp-scope",
+      "title": "全 MVP ストーリーが範囲にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:release-nfr-architecture",
+      "title": "段階 12 の非機能要件が判定基準にある（8-1 の対応）",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:release-nfr-sli",
+      "title": "段階 12 の非機能要件が判定基準にある（9-2 の区分）",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:residual-threat",
+      "title": "残るリスクが計画にある",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "NFR": [
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5",
+      "NFR-6",
+      "NFR-7",
+      "NFR-8",
+      "NFR-9",
+      "NFR-10",
+      "NFR-11",
+      "NFR-12",
+      "NFR-13",
+      "NFR-14",
+      "NFR-15",
+      "NFR-16",
+      "NFR-17",
+      "NFR-18",
+      "NFR-19",
+      "NFR-20",
+      "NFR-21",
+      "NFR-22",
+      "NFR-23",
+      "NFR-24",
+      "NFR-25",
+      "NFR-26",
+      "NFR-27",
+      "NFR-28",
+      "NFR-29",
+      "NFR-30",
+      "NFR-31",
+      "NFR-32"
+    ],
+    "THR": [
+      "THR-1",
+      "THR-2",
+      "THR-3",
+      "THR-4",
+      "THR-5",
+      "THR-6",
+      "THR-7",
+      "THR-8"
+    ]
+  }
+}
