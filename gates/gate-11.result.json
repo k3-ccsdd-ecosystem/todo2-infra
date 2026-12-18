@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 11,
+  "gate": "GATE-11",
+  "title": "評価承認",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-18T08:11:51.550Z",
+  "commit": "1b15ae21cea450df7edd6b1e0dc0c0c8ec84c0f8",
+  "dirty": false,
+  "rules": "stage-11.json",
+  "passed": false,
+  "artifactsPassed": false,
+  "decision": null,
+  "summary": {
+    "checks": 26,
+    "failed": 1,
+    "skipped": 0,
+    "errors": 1,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "previous",
+      "title": "前の段階",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:7-2",
+      "title": "7-2 入力記録",
+      "subitem": "7-2",
+      "target": "docs/07-nfr/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:10-1",
+      "title": "10-1 入力記録",
+      "subitem": "10-1",
+      "target": "docs/10-system-test/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:threats",
+      "title": "11-1 脅威一覧",
+      "subitem": "11-1",
+      "target": "docs/11-security-cost/threats.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:countermeasures",
+      "title": "11-2 対策一覧",
+      "subitem": "11-2",
+      "target": "docs/11-security-cost/countermeasures.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:cost",
+      "title": "11-3 コスト見積",
+      "subitem": "11-3",
+      "target": "docs/11-security-cost/cost.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:decisions",
+      "title": "11-4 判断記録",
+      "subitem": "11-4",
+      "target": "docs/11-security-cost/decisions.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "countermeasures:choice",
+      "title": "11-4 選んだ案が対策一覧にある",
+      "subitem": "11-4",
+      "target": "docs/11-security-cost/decisions.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ignore:trivyignore",
+      "title": "11-4 脆弱性スキャンの除外",
+      "subitem": "11-4",
+      "target": ".trivyignore.yaml",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:requests",
+      "title": "11-5 依頼の一覧",
+      "subitem": "11-5",
+      "target": "docs/11-security-cost/requests.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "countermeasures:modules",
+      "title": "11-6 対策のモジュール",
+      "subitem": "11-6",
+      "target": "controls",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:retest",
+      "title": "11-7 再試験結果",
+      "subitem": "11-7",
+      "target": "docs/11-security-cost/retest.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:evaluation",
+      "title": "11-8 評価レポート",
+      "subitem": "11-8",
+      "target": "docs/11-security-cost/evaluation.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "countermeasures:report",
+      "title": "11-8 対策の Issue と PR",
+      "subitem": "11-8",
+      "target": "docs/11-security-cost/evaluation.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:resource-element",
+      "title": "全リソースが要素にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:threat-examined",
+      "title": "全脅威が検討の結果にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:scan-threat",
+      "title": "全スキャンの指摘に脅威",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:threat-countermeasure",
+      "title": "全脅威に対策の行",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:resource-cost",
+      "title": "全リソースに見積",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:cost-limit",
+      "title": "全コスト上限に比較",
+      "status": "fail",
+      "findings": [
+        {
+          "code": "id.coverage",
+          "severity": "error",
+          "message": "NFR-26 が docs/11-security-cost/cost.md の列「出所」か「根拠」 で参照されていません",
+          "file": "docs/07-nfr/requirements.md",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "coverage:threat-decision",
+      "title": "全脅威に判断",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:scenario-retest",
+      "title": "全シナリオに再試験",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:threat-evaluation",
+      "title": "全脅威がレポートにある",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "THR": [
+      "THR-1",
+      "THR-2",
+      "THR-3",
+      "THR-4",
+      "THR-5",
+      "THR-6",
+      "THR-7",
+      "THR-8"
+    ],
+    "NFR": [
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5",
+      "NFR-6",
+      "NFR-7",
+      "NFR-8",
+      "NFR-9",
+      "NFR-10",
+      "NFR-11",
+      "NFR-12",
+      "NFR-13",
+      "NFR-14",
+      "NFR-15",
+      "NFR-16",
+      "NFR-17",
+      "NFR-18",
+      "NFR-19",
+      "NFR-20",
+      "NFR-21",
+      "NFR-22",
+      "NFR-23",
+      "NFR-24",
+      "NFR-25",
+      "NFR-26",
+      "NFR-27",
+      "NFR-28",
+      "NFR-29",
+      "NFR-30",
+      "NFR-31",
+      "NFR-32"
+    ],
+    "RES": [
+      "RES-1",
+      "RES-2",
+      "RES-3",
+      "RES-4",
+      "RES-5",
+      "RES-6",
+      "RES-7",
+      "RES-8"
+    ],
+    "ALT": [
+      "ALT-1",
+      "ALT-2",
+      "ALT-3"
+    ],
+    "TST": [
+      "TST-1",
+      "TST-2",
+      "TST-3",
+      "TST-4",
+      "TST-5"
+    ]
+  }
+}
