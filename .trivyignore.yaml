@@ -1,0 +1,21 @@
+misconfigurations:
+  - id: AWS-0011
+    paths:
+      - modules/frontend/main.tf
+    statement: "THR-1: 受容。個人用で WAF の追加費用が月額上限を超えるため追加しない。決めた人 kokko333（事前承認の範囲で代行）"
+    expired_at: 2027-03-18
+  - id: AWS-0011
+    paths:
+      - modules/backend/main.tf
+    statement: "THR-2: 受容。接続元を CloudFront の prefix list に限定し ALT-1・ALT-2 で検知するため WAF を追加しない。決めた人 kokko333（事前承認の範囲で代行）"
+    expired_at: 2027-03-18
+  - id: AWS-0132
+    paths:
+      - modules/frontend/main.tf
+    statement: "THR-4: 受容。FE の配信物は公開する静的ファイルで SSE-S3 の暗号化で足りる。決めた人 kokko333（事前承認の範囲で代行）"
+    expired_at: 2027-03-18
+  - id: AWS-0132
+    paths:
+      - modules/backend/main.tf
+    statement: "THR-5: 受容。BE の配布物に秘密の値を含めず SSE-S3 の暗号化で足りる。決めた人 kokko333（事前承認の範囲で代行）"
+    expired_at: 2027-03-18
