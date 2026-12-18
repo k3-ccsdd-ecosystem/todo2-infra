@@ -11,7 +11,7 @@
 
 | サービス | 項目 | 単位 | 単価（USD） | 出所 | 取得日 |
 |---|---|---|---|---|---|
-| AmazonEC2 | On Demand Linux t3.micro Instance Hour | Hrs | 0.0136 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-1/index.csv（版 20261217231544） | 2026-12-18 |
+| AmazonEC2 | On Demand Linux t3a.micro Instance Hour | Hrs | 0.0122 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-1/index.csv（版 20261217231544） | 2026-12-18 |
 | AmazonEC2 | General Purpose (gp3) provisioned storage - Asia Pacific (Tokyo) | GB-Mo | 0.096 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-1/index.csv（版 20261217231544） | 2026-12-18 |
 | AmazonVPC | In-use public IPv4 address per hour | Hrs | 0.005 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/ap-northeast-1/index.csv（版 20261214171413） | 2026-12-18 |
 | AmazonS3 | first 50 TB / month of storage used | GB-Mo | 0.025 | https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-1/index.csv（版 20261214230727） | 2026-12-18 |
@@ -24,41 +24,39 @@
 
 | 項目 | 値 | 決めた人 | 日付 |
 |---|---|---|---|
-| FE の配信元（RES-1）の S3 の月間保存容量 | 0.01 GB | kokko333 | 2026-12-18 |
-| FE の S3（RES-1）の月間リクエスト数（OAC の読み取り） | 1,000 回 | kokko333 | 2026-12-18 |
-| FE の配信（RES-2）の CloudFront の月間データ転送（アウト）量 | 1 GB | kokko333 | 2026-12-18 |
-| FE の配信（RES-2）の CloudFront の月間リクエスト数 | 10,000 回 | kokko333 | 2026-12-18 |
-| BE の配信（RES-7）の CloudFront の月間データ転送（アウト）量 | 1 GB | kokko333 | 2026-12-18 |
-| BE の配信（RES-7）の CloudFront の月間リクエスト数 | 60,000 回 | kokko333 | 2026-12-18 |
-| BE の配布物（RES-8）の S3 の月間保存容量 | 0.1 GB | kokko333 | 2026-12-18 |
-| BE の配布物（RES-8）の S3 の月間リクエスト数（デプロイの書き込みと取得） | 1,000 回 | kokko333 | 2026-12-18 |
-| FE・BE の CloudFront に WAF（THR-1・THR-2 の案 2）を付けるときの月間リクエスト処理数 | 70,000 回 | kokko333 | 2026-12-18 |
-| RES-1・RES-8 を KMS（THR-4・THR-5 の案 2）にするときの KMS の月間リクエスト数 | 2,000 回 | kokko333 | 2026-12-18 |
+| FE の配信元（RES-1）の S3 の月間保存容量 | 未決定（FE の静的ファイルの月間保存容量 GB） | — | — |
+| FE の S3（RES-1）の月間リクエスト数（OAC の読み取り） | 未決定（RES-1 の月間 GET リクエスト数） | — | — |
+| FE の配信（RES-2）の CloudFront の月間データ転送（アウト）量 | 未決定（RES-2 の月間データ転送（アウト）GB） | — | — |
+| FE の配信（RES-2）の CloudFront の月間リクエスト数 | 未決定（RES-2 の月間 HTTPS リクエスト数） | — | — |
+| BE の配信（RES-7）の CloudFront の月間データ転送（アウト）量 | 未決定（RES-7 の月間データ転送（アウト）GB） | — | — |
+| BE の配信（RES-7）の CloudFront の月間リクエスト数 | 未決定（RES-7 の月間 HTTPS リクエスト数） | — | — |
+| BE の配布物（RES-8）の S3 の月間保存容量 | 未決定（RES-8 の月間保存容量 GB） | — | — |
+| BE の配布物（RES-8）の S3 の月間リクエスト数（デプロイの書き込みと取得） | 未決定（RES-8 の月間 PUT・GET リクエスト数） | — | — |
 
 ## 見積
 
 | リソース | 課金の項目 | 使用量 | 使用量の出所 | 単価 | 月額（USD） | 負荷試験の実測 |
 |---|---|---|---|---|---|---|
-| RES-1 | S3 標準保存（最初の 50 TB） | 0.01 GB | 前提 | 0.025 USD/GB-Mo | 0.00 | — |
-| RES-1 | S3 リクエスト（GET、OAC の読み取り、Tier2） | 1,000 回 | 前提 | 0.00000037 USD/Request | 0.00 | — |
-| RES-2 | CloudFront データ転送（アウト、インターネット、日本、最初の 10 TB） | 1 GB | 前提 | 0.114 USD/GB | 0.11 | — |
-| RES-2 | CloudFront HTTPS リクエスト（日本） | 10,000 回 | 前提 | 0.0000012 USD/Request | 0.01 | — |
-| RES-3 | EC2 インスタンス（t3.micro、OnDemand、Linux） | 730 時間 | 構成（modules/backend/variables.tf の instance_type=t3.micro、730 時間） | 0.0136 USD/Hrs | 9.93 | CPU 使用率 0.0039、物理メモリ 136.62 MB |
+| RES-1 | S3 標準保存（最初の 50 TB） | 未決定 | 前提 | 0.025 USD/GB-Mo | 未決定 | — |
+| RES-1 | S3 リクエスト（GET、OAC の読み取り、Tier2） | 未決定 | 前提 | 0.00000037 USD/Request | 未決定 | — |
+| RES-2 | CloudFront データ転送（アウト、インターネット、日本、最初の 10 TB） | 未決定 | 前提 | 0.114 USD/GB | 未決定 | — |
+| RES-2 | CloudFront HTTPS リクエスト（日本、Tier2） | 未決定 | 前提 | 0.0000012 USD/Request | 未決定 | — |
+| RES-3 | EC2 インスタンス（t3a.micro、OnDemand、Linux） | 730 時間 | 構成（modules/backend/variables.tf の instance_type=t3a.micro、730 時間） | 0.0122 USD/Hrs | 8.91 | CPU 使用率 0.0039、物理メモリ 136.62 MB |
 | RES-3 | ルートボリューム（EBS gp3） | 8 GiB | 構成（modules/backend/main.tf の root_block_device。Amazon Linux 2023 x86_64 の既定のルート 8 GiB） | 0.096 USD/GB-Mo | 0.77 | — |
 | RES-3 | 公開 IPv4 アドレス（In-use、1 個） | 730 時間 | 構成（modules/backend/main.tf の associate_public_ip_address=true、730 時間） | 0.005 USD/Hrs | 3.65 | — |
 | RES-4 | データの永続ディスク（EBS gp3） | 8 GiB | 構成（modules/backend/variables.tf の data_volume_size=8） | 0.096 USD/GB-Mo | 0.77 | — |
 | RES-5 | IAM ロール / インスタンスプロファイル | — | 構成（modules/backend/main.tf） | — | 0.00 | — |
 | RES-6 | セキュリティグループ | — | 構成（modules/backend/main.tf） | — | 0.00 | — |
-| RES-7 | CloudFront データ転送（アウト、インターネット、日本、最初の 10 TB） | 1 GB | 前提 | 0.114 USD/GB | 0.11 | — |
-| RES-7 | CloudFront HTTPS リクエスト（日本） | 60,000 回 | 前提 | 0.0000012 USD/Request | 0.07 | — |
-| RES-8 | S3 標準保存（最初の 50 TB） | 0.1 GB | 前提 | 0.025 USD/GB-Mo | 0.00 | — |
-| RES-8 | S3 リクエスト（PUT・GET、デプロイ、Tier1・Tier2） | 1,000 回 | 前提 | 0.0000047 USD/Request（Tier1） | 0.00 | — |
+| RES-7 | CloudFront データ転送（アウト、インターネット、日本、最初の 10 TB） | 未決定 | 前提 | 0.114 USD/GB | 未決定 | — |
+| RES-7 | CloudFront HTTPS リクエスト（日本、Tier2） | 未決定 | 前提 | 0.0000012 USD/Request | 未決定 | — |
+| RES-8 | S3 標準保存（最初の 50 TB） | 未決定 | 前提 | 0.025 USD/GB-Mo | 未決定 | — |
+| RES-8 | S3 リクエスト（PUT・GET、デプロイ、Tier1・Tier2） | 未決定 | 前提 | 0.0000047 USD/Request（Tier1） | 未決定 | — |
 
 ## 予算との比較
 
 | 上限 | 出所 | 見積の合計 | 判定 |
 |---|---|---|---|
-| 15 USD | NFR-24 | 15.42（構成の確定分 15.12、従量（S3・CloudFront）0.30） | 超過 |
+| 15 USD | NFR-24 | 未決定（構成の確定分 14.10、従量（S3・CloudFront）は前提が未決定） | 未決定 |
 
 ## 予算アラート
 
