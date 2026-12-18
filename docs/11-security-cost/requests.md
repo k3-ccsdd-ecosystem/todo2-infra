@@ -7,4 +7,4 @@
 
 ## 依頼
 
-なし（判断が対策の案は THR-3 の 1 件で、置き場が `modules/backend/` の infra 側のため、fe・be への依頼が無い）
+なし（判断記録（`docs/11-security-cost/decisions.md`）の全脅威（THR-1, THR-2, THR-3, THR-4, THR-5, THR-6, THR-7, THR-8）の判断が受容で、判断が対策の案が無く、fe・be への依頼が無い）
