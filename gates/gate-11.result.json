@@ -8,18 +8,18 @@
   "gate": "GATE-11",
   "title": "評価承認",
   "mode": "artifacts",
-  "checkedAt": "2026-12-18T08:11:51.550Z",
-  "commit": "1b15ae21cea450df7edd6b1e0dc0c0c8ec84c0f8",
+  "checkedAt": "2026-12-18T08:33:00.981Z",
+  "commit": "90dec36e7c97ae3f8ba12e2742c864b809bdc401",
   "dirty": false,
   "rules": "stage-11.json",
-  "passed": false,
-  "artifactsPassed": false,
+  "passed": true,
+  "artifactsPassed": true,
   "decision": null,
   "summary": {
     "checks": 26,
-    "failed": 1,
+    "failed": 0,
     "skipped": 0,
-    "errors": 1,
+    "errors": 0,
     "warnings": 0
   },
   "checks": [
@@ -184,16 +184,8 @@
     {
       "id": "coverage:cost-limit",
       "title": "全コスト上限に比較",
-      "status": "fail",
-      "findings": [
-        {
-          "code": "id.coverage",
-          "severity": "error",
-          "message": "NFR-26 が docs/11-security-cost/cost.md の列「出所」か「根拠」 で参照されていません",
-          "file": "docs/07-nfr/requirements.md",
-          "line": 83
-        }
-      ]
+      "status": "pass",
+      "findings": []
     },
     {
       "id": "coverage:threat-decision",
