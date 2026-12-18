@@ -8,18 +8,18 @@
   "gate": "GATE-10",
   "title": "試験完了",
   "mode": "artifacts",
-  "checkedAt": "2026-12-18T04:04:09.573Z",
-  "commit": "174c884529024b0cca7cff4b79c9efe71c15eb05",
+  "checkedAt": "2026-12-18T04:15:01.958Z",
+  "commit": "b66f66a9b1eacb464ff7bd2074329f19a0404b3d",
   "dirty": false,
   "rules": "stage-10.json",
-  "passed": false,
-  "artifactsPassed": false,
+  "passed": true,
+  "artifactsPassed": true,
   "decision": null,
   "summary": {
     "checks": 21,
-    "failed": 2,
+    "failed": 0,
     "skipped": 0,
-    "errors": 2,
+    "errors": 0,
     "warnings": 0
   },
   "checks": [
@@ -82,15 +82,8 @@
       "title": "10-6 不具合の一覧",
       "subitem": "10-6",
       "target": "docs/10-system-test/defects.md",
-      "status": "fail",
-      "findings": [
-        {
-          "code": "file.missing",
-          "severity": "error",
-          "message": "不具合の一覧（docs/10-system-test/defects.md）がありません",
-          "file": "docs/10-system-test/defects.md"
-        }
-      ]
+      "status": "pass",
+      "findings": []
     },
     {
       "id": "ids:format",
@@ -155,14 +148,8 @@
     {
       "id": "coverage:resolved-passed",
       "title": "解消の行の結果が合格",
-      "status": "fail",
-      "findings": [
-        {
-          "code": "scope.unresolved",
-          "severity": "error",
-          "message": "範囲「resolved」を決められません: docs/10-system-test/defects.md がありません"
-        }
-      ]
+      "status": "pass",
+      "findings": []
     },
     {
       "id": "consistency:integration-story-ac",
