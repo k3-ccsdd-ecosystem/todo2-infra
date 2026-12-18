@@ -201,6 +201,14 @@ resource "aws_instance" "be" {
     http_tokens   = "required"
   }
 
+  # 作った後の AMI の変化ではホストを入れ替えない（構成規約。core の L392）。
+  # ami を最新の AMI を指す公開のパラメータから取るため、AWS が新しい AMI を公開すると、
+  # 関係の無い apply で変えていないホストが入れ替わり、デプロイの実行の再実行まで BE が止まる。
+  # ホストを作るとき（user_data の変更で入れ替えるときを含む）は、その時点の設定の AMI で作られる
+  lifecycle {
+    ignore_changes = [ami]
+  }
+
   tags = {
     Name = "${var.name_prefix}-be"
   }
