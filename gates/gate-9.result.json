@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 9,
+  "gate": "GATE-9",
+  "title": "可観測性承認",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-18T03:17:36.875Z",
+  "commit": "5416e65b7b050bb8a3687d9f18688ac41084e8b8",
+  "dirty": false,
+  "rules": "stage-9.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 16,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "previous",
+      "title": "前の段階",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:7-2",
+      "title": "7-2 入力記録",
+      "subitem": "7-2",
+      "target": "docs/07-nfr/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:operations",
+      "title": "9-1 運用設計書",
+      "subitem": "9-1",
+      "target": "docs/09-observability/operations.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:sli",
+      "title": "9-2 SLI 定義",
+      "subitem": "9-2",
+      "target": "docs/09-observability/sli.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:alerts",
+      "title": "9-3 アラート一覧",
+      "subitem": "9-3",
+      "target": "docs/09-observability/alerts.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:requests",
+      "title": "9-4 計装の依頼の一覧",
+      "subitem": "9-4",
+      "target": "docs/09-observability/requests.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:runbook",
+      "title": "9-7 Runbook",
+      "subitem": "9-7",
+      "target": "docs/09-observability/runbook.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:alert-tests",
+      "title": "9-7 発報試験結果",
+      "subitem": "9-7",
+      "target": "docs/09-observability/alert-tests.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:nfr-category",
+      "title": "全非機能要件に区分",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:target-sli",
+      "title": "全目標値に SLI",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:sli-alert",
+      "title": "全 SLI にアラート",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:alert-runbook",
+      "title": "全アラートに Runbook",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:alert-test",
+      "title": "全アラートに発報試験",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "ALT": [
+      "ALT-1",
+      "ALT-2",
+      "ALT-3"
+    ],
+    "SLI": [
+      "SLI-1",
+      "SLI-2",
+      "SLI-3"
+    ],
+    "NFR": [
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5",
+      "NFR-6",
+      "NFR-7",
+      "NFR-8",
+      "NFR-9",
+      "NFR-10",
+      "NFR-11",
+      "NFR-12",
+      "NFR-13",
+      "NFR-14",
+      "NFR-15",
+      "NFR-16",
+      "NFR-17",
+      "NFR-18",
+      "NFR-19",
+      "NFR-20",
+      "NFR-21",
+      "NFR-22",
+      "NFR-23",
+      "NFR-24",
+      "NFR-25",
+      "NFR-26",
+      "NFR-27",
+      "NFR-28",
+      "NFR-29",
+      "NFR-30",
+      "NFR-31",
+      "NFR-32"
+    ],
+    "RES": [
+      "RES-1",
+      "RES-2",
+      "RES-3",
+      "RES-4",
+      "RES-5",
+      "RES-6",
+      "RES-7",
+      "RES-8"
+    ]
+  }
+}
