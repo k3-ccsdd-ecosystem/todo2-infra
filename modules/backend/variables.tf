@@ -22,7 +22,7 @@ variable "port" {
 variable "instance_type" {
   description = "BE の EC2 のインスタンスの種類。単一利用者向けの低コストの構成にする"
   type        = string
-  default     = "t3.micro"
+  default     = "t3a.micro"
 }
 
 variable "data_volume_size" {
