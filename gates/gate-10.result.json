@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 10,
+  "gate": "GATE-10",
+  "title": "試験完了",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-18T04:15:01.958Z",
+  "commit": "b66f66a9b1eacb464ff7bd2074329f19a0404b3d",
+  "dirty": false,
+  "rules": "stage-10.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 21,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "previous",
+      "title": "前の段階",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:deployed",
+      "title": "10-1 試験の対象（8-8 のデプロイと 10-1 の固定先）",
+      "subitem": "10-1",
+      "target": "docs/08-infra/operation.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "inputs:10-1",
+      "title": "10-1 入力記録",
+      "subitem": "10-1",
+      "target": "docs/10-system-test/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:integration",
+      "title": "10-2 外部結合試験シナリオ",
+      "subitem": "10-2",
+      "target": "docs/10-system-test/integration.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:load",
+      "title": "10-3 負荷試験シナリオ",
+      "subitem": "10-3",
+      "target": "docs/10-system-test/load.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:integration-results",
+      "title": "10-4 外部結合試験結果",
+      "subitem": "10-4",
+      "target": "docs/10-system-test/integration-results.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:load-results",
+      "title": "10-5 負荷試験結果",
+      "subitem": "10-5",
+      "target": "docs/10-system-test/load-results.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:defects",
+      "title": "10-6 不具合の一覧",
+      "subitem": "10-6",
+      "target": "docs/10-system-test/defects.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:mvp-story-integration",
+      "title": "全 MVP ストーリーに外部結合試験",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:perf-target-load",
+      "title": "全性能目標に負荷試験",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:integration-result",
+      "title": "全外部結合試験シナリオに結果",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:load-result",
+      "title": "全負荷試験シナリオに結果",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:integration-failed-defect",
+      "title": "外部結合試験の全不合格に不具合の行",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:load-failed-defect",
+      "title": "負荷試験の全不合格に不具合の行",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:load-unmeasured-defect",
+      "title": "負荷試験の全未計測に不具合の行",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:resolved-passed",
+      "title": "解消の行の結果が合格",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "consistency:integration-story-ac",
+      "title": "外部結合試験の受け入れ条件が、そのストーリーのもの",
+      "subitem": "10-2",
+      "target": "docs/10-system-test/integration.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "consistency:load-sli-requirement",
+      "title": "負荷試験の SLI が要件の SLI",
+      "subitem": "10-3",
+      "target": "docs/10-system-test/load.md",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "TST": [
+      "TST-1",
+      "TST-2",
+      "TST-3",
+      "TST-4",
+      "TST-5"
+    ],
+    "NFR": [
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5",
+      "NFR-6",
+      "NFR-7",
+      "NFR-8",
+      "NFR-9",
+      "NFR-10",
+      "NFR-11",
+      "NFR-12",
+      "NFR-13",
+      "NFR-14",
+      "NFR-15",
+      "NFR-16",
+      "NFR-17",
+      "NFR-18",
+      "NFR-19",
+      "NFR-20",
+      "NFR-21",
+      "NFR-22",
+      "NFR-23",
+      "NFR-24",
+      "NFR-25",
+      "NFR-26",
+      "NFR-27",
+      "NFR-28",
+      "NFR-29",
+      "NFR-30",
+      "NFR-31",
+      "NFR-32"
+    ],
+    "SLI": [
+      "SLI-1",
+      "SLI-2",
+      "SLI-3"
+    ]
+  }
+}
