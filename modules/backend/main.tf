@@ -156,11 +156,14 @@ resource "aws_vpc_security_group_ingress_rule" "from_cloudfront" {
   prefix_list_id    = data.aws_ec2_managed_prefix_list.cloudfront_origin.id
 }
 
-# 送信は許可する（SSM・配布物の取得・Node.js の導入のため）
-resource "aws_vpc_security_group_egress_rule" "all" {
+# 送信は HTTPS（TCP 443）だけに絞る（SSM・配布物の取得・Node.js の導入に必要な HTTPS のみを許可。
+# 侵害時に任意の宛先・ポートへデータを持ち出せる経路を減らす。THR-3 の対策）
+resource "aws_vpc_security_group_egress_rule" "https" {
   security_group_id = aws_security_group.be.id
-  description       = "Allow all egress"
-  ip_protocol       = "-1"
+  description       = "Allow HTTPS egress only"
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
   cidr_ipv4         = "0.0.0.0/0"
 }
 
